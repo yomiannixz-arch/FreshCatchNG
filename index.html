@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCatch NG | Order Fresh Seafood in Lagos</title>
+  <meta name="description" content="Order fresh seafood in Lagos with cart, checkout, Paystack payment, and database-backed order tracking." />
+  <link rel="icon" href="./assets/freshcatch-logo-trimmed.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+</head>
+<body>
+<div class="page-transition" id="pageTransition"></div>
+<div class="overlay" id="modalOverlay"></div>
+<div class="modal" id="infoModal"><button class="modal-close" onclick="closeModal()">Close ✕</button><div class="modal-body"></div></div>
+
+<header><div class="container"><nav>
+  <a class="brand" href="./index.html"><img src="./assets/freshcatch-logo-trimmed.png" alt="FreshCatch NG logo" /><span>FreshCatch NG</span></a>
+  <div class="nav-links">
+    <a href="#products">Products</a><a href="#how">How it works</a><a href="#checkout">Checkout</a>
+    <a href="./track.html" onclick="animatePageLink(event, './track.html')">Track Order</a>
+    <a class="btn btn-primary" href="https://wa.me/2348087156505?text=Hi%20I%20want%20to%20order%20seafood" target="_blank">WhatsApp</a>
+  </div>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="container hero-wrap">
+  <div class="fade-up">
+    <div class="badge">Same-day delivery in selected Lagos zones</div>
+    <h1>Order Fresh Seafood in Lagos</h1>
+    <p class="muted">FreshCatch NG helps households and restaurants order trusted seafood with a dynamic cart, modal walkthroughs, Paystack checkout, and database-backed order tracking—now with a premium animated ocean hero.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+      <a class="btn btn-primary pulse" href="#products">Start Order</a>
+      <a class="btn btn-outline" href="./track.html" onclick="animatePageLink(event, './track.html')">Track Order</a>
+    </div>
+  </div>
+  <div class="hero-card fade-up hero-sea-card"><div class="sea-wrap"><canvas id="seaCanvas" aria-label="Animated fish swimming in the sea"></canvas>
+</div></div>
+      <div style="display:none">
+    <img src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?auto=format&fit=crop&w=1200&q=80" alt="Fresh seafood on ice" />
+  </div>
+</div></section>
+
+
+<section id="products"><div class="container">
+  <h2 class="section-title fade-up">Build Your Order</h2><p class="muted fade-up">Add seafood to cart, review totals, and check out below.</p>
+  <div class="layout">
+    <div><div class="grid-3" id="productGrid"></div></div>
+    <aside class="cart-panel" id="checkout"><div class="card fade-up">
+      <h3 style="margin-top:0;color:#0b4f6c">Your Cart</h3>
+      <div id="emptyCart" class="muted small">No items added yet.</div><div class="cart-list" id="cartList"></div>
+      <div class="summary"><div><span>Subtotal</span><strong id="subtotal">₦0</strong></div><div><span>Delivery</span><strong id="delivery">₦2,000</strong></div><div><span>Total</span><strong id="total">₦2,000</strong></div></div>
+      <div style="margin-top:18px;display:grid;gap:10px">
+        <input id="customerName" placeholder="Full name">
+        <input id="customerPhone" placeholder="Phone number">
+        <input id="customerEmail" placeholder="Email for payment receipt">
+        <input id="customerAddress" placeholder="Delivery address">
+        <select id="paymentMethod"><option value="whatsapp">WhatsApp checkout</option><option value="paystack">Paystack</option></select>
+      </div>
+      <div style="display:grid;gap:10px;margin-top:18px"><button class="btn btn-primary" onclick="checkout()">Checkout</button><button class="btn btn-secondary" onclick="clearCart()">Clear Cart</button></div>
+      <p class="small muted" style="margin-top:14px">Supabase stores orders. Paystack uses Netlify Functions with your secret key. Fill in config.js and Netlify environment variables before deployment.</p>
+    </div></aside>
+  </div>
+</div></section>
+
+<section id="how"><div class="container">
+  <h2 class="section-title fade-up">How it Works</h2>
+  <div class="grid-4">
+    <a class="step-link fade-up" href="#" onclick="openModal('choose'); return false;"><div class="card step-card"><h3>Choose</h3><p>Pick your seafood and add quantity.</p></div></a>
+    <a class="step-link fade-up" href="#" onclick="openModal('review'); return false;"><div class="card step-card"><h3>Review</h3><p>Check your cart and delivery details.</p></div></a>
+    <a class="step-link fade-up" href="#" onclick="openModal('pay'); return false;"><div class="card step-card"><h3>Pay</h3><p>Use WhatsApp or secure Paystack checkout.</p></div></a>
+    <a class="step-link fade-up" href="#" onclick="openModal('receive'); return false;"><div class="card step-card"><h3>Receive</h3><p>FreshCatch NG confirms and delivers.</p></div></a>
+  </div>
+</div></section>
+
+<section><div class="container"><div class="cta fade-up">
+  <h2 style="margin:0 0 10px">Instagram Auto-Orders Starter</h2>
+  <p style="margin:0 auto 16px;max-width:740px">This build still includes your Instagram to WhatsApp order flow while the main site now supports richer checkout and tracking.</p>
+  <a class="btn btn-primary" href="https://wa.me/2348087156505?text=Hi%20I%20came%20from%20Instagram%20and%20want%20to%20order%20seafood" target="_blank">Instagram to WhatsApp Order Link</a>
+</div></div></section>
+</main>
+
+<footer><div class="container"><p><strong>FreshCatch NG</strong> · WhatsApp: 08087156505 · Instagram: @freshcatchng</p></div></footer>
+<script src="./app.js"></script>
+</body>
+</html>

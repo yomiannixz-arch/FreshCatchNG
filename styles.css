@@ -1,0 +1,50 @@
+
+:root{--blue:#0b4f6c;--green:#1b998b;--accent:#f46036;--bg:#f7f9fb;--text:#1f2933;--white:#fff;--shadow:0 14px 34px rgba(0,0,0,.08);--shadow-hover:0 18px 40px rgba(11,79,108,.18)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--blue);font-size:1.2rem;text-decoration:none}
+.brand img{width:54px;height:auto}
+.nav-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.nav-links a{text-decoration:none;color:var(--text);font-weight:600}
+.btn{display:inline-block;padding:12px 18px;border-radius:999px;text-decoration:none;border:none;font-weight:800;cursor:pointer;transition:transform .25s ease, box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.btn-primary{background:var(--accent);color:#fff}.btn-secondary{background:var(--green);color:#fff}.btn-outline{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.hero{padding:64px 0;background:linear-gradient(180deg,#fff 0%,#eef8fb 100%)} .hero-wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
+.hero-card,.card{background:#fff;border-radius:24px;box-shadow:var(--shadow)} .hero-card{padding:20px}.hero-card img{width:100%;height:430px;object-fit:cover;border-radius:18px}
+.badge{display:inline-block;background:#e6fffa;color:#0f766e;font-weight:700;border-radius:999px;padding:8px 12px;font-size:.9rem}
+h1{font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.02;margin:12px 0 14px;color:var(--blue)} .section-title{font-size:2rem;margin:0 0 8px;color:var(--blue)} .muted{color:#52606d}
+section{padding:58px 0}
+.grid-4,.grid-3{display:grid;gap:20px}.grid-4{grid-template-columns:repeat(4,1fr)}.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{padding:20px;transition:transform .3s ease, box-shadow .3s ease}.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.product-card img{width:100%;height:180px;object-fit:cover;border-radius:16px}.product-card h3{margin:14px 0 8px;color:var(--blue)}
+.price{font-size:1.1rem;color:var(--accent);font-weight:800}.product-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}.cart-panel{position:sticky;top:90px}
+.cart-list{max-height:350px;overflow:auto;margin:14px 0}.cart-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e5e7eb}
+.qty{display:flex;gap:8px;align-items:center}.qty button{width:28px;height:28px;border:none;border-radius:50%;background:#eaf2f6;cursor:pointer;font-weight:800}
+.summary{display:grid;gap:8px;margin-top:16px}.summary div{display:flex;justify-content:space-between}
+.cta{background:linear-gradient(135deg,var(--green),var(--blue));color:#fff;border-radius:28px;padding:36px 20px;text-align:center}
+.small{font-size:.92rem}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.video-card{padding:0;overflow:hidden} iframe{display:block;width:100%;height:320px;border:0}
+.step-link{display:block;text-decoration:none;color:inherit}.step-card{position:relative;overflow:hidden;min-height:150px;cursor:pointer}.step-card::after{content:"View details →";position:absolute;right:20px;bottom:18px;color:var(--accent);font-weight:800}
+.fade-up{opacity:0;transform:translateY(24px);transition:all .7s ease}.fade-up.in-view{opacity:1;transform:translateY(0)} .float{animation:float 5s ease-in-out infinite}.pulse{animation:pulse 2.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}} @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,96,54,.22)}50%{box-shadow:0 0 0 12px rgba(244,96,54,0)}}
+footer{padding:34px 0 60px;text-align:center;color:#52606d}
+.overlay{position:fixed;inset:0;background:rgba(10,20,30,.55);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:90}.overlay.open{opacity:1;pointer-events:auto}
+.modal{position:fixed;left:50%;top:50%;width:min(820px,92vw);max-height:86vh;overflow:auto;background:#fff;border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.24);transform:translate(-50%,-45%) scale(.97);opacity:0;pointer-events:none;transition:all .35s ease;z-index:100;padding:26px}.modal.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.modal h2{margin-top:0;color:var(--blue)} .modal-close{position:sticky;top:0;float:right;background:#eef8fb;color:var(--blue);border:none;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer}
+.page-transition{position:fixed;inset:0;background:linear-gradient(135deg,var(--blue),var(--green));transform:translateY(100%);z-index:200;pointer-events:none}.page-transition.animate{animation:slideTransition .8s ease forwards} @keyframes slideTransition{0%{transform:translateY(100%)}45%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+.track-card{max-width:760px;margin:40px auto;background:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)} .track-result{margin-top:18px;padding:16px;border-radius:16px;background:#eef8fb;display:none}
+.status-pill{display:inline-block;padding:8px 12px;border-radius:999px;background:#e6fffa;color:#0f766e;font-weight:800}
+input,select{padding:12px;border-radius:12px;border:1px solid #d1d5db;width:100%}
+.code-block{background:#0f172a;color:#e2e8f0;border-radius:18px;padding:18px;overflow:auto;font-size:.92rem}
+@media (max-width:980px){.hero-wrap,.layout,.grid-4,.grid-3,.video-grid{grid-template-columns:1fr}.nav-links{display:none}.cart-panel{position:static}}
+@media (max-width:768px){iframe{height:220px}}
+
+
+.hero-sea-card{padding:0;overflow:hidden;min-height:460px}
+.sea-wrap{position:relative;height:460px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 15%,#0ea5e9 35%,#0369a1 70%,#083344 100%)}
+#seaCanvas{display:block;width:100%;height:100%}
+.sea-bubbles{position:absolute;inset:0;pointer-events:none}
+@media (max-width:980px){
+  .hero-sea-card,.sea-wrap{min-height:340px;height:340px}
+}
