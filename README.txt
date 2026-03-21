@@ -1,10 +1,14 @@
-FreshCatch NG sea hero update
+FreshCatch NG expansion pack
 
-What changed:
-- removed the broken embedded YouTube section from the landing page
-- replaced the hero visual with a live animated fish-in-sea canvas
-- kept modal flow, transitions, Paystack, and track order structure
+Included:
+1. Admin dashboard (admin.html)
+2. Netlify functions for admin order listing and status updates
+3. Paystack live connection guide
+4. Instagram funnel plan
+5. Launch checklist
 
-Still to configure:
-- Supabase keys in config.js
-- Netlify env vars for Paystack and Supabase
+How to use:
+- Upload the netlify-web-app folder to Netlify
+- Make sure your existing site also contains the order/Paystack functions and Supabase schema
+- Add the required Netlify environment variables
+- Open admin.html to manage orders

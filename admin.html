@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCatch NG Admin Dashboard</title>
+  <link rel="icon" href="./assets/freshcatch-logo-trimmed.png" />
+  <style>
+    :root{--blue:#0b4f6c;--green:#1b998b;--accent:#f46036;--bg:#f7f9fb;--text:#1f2933;--white:#fff;--shadow:0 12px 30px rgba(0,0,0,.08)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+    aside{background:#082f49;color:#fff;padding:24px 18px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.2rem;margin-bottom:28px}
+    .brand img{width:50px}
+    .nav a{display:block;color:#dbeafe;text-decoration:none;padding:12px 14px;border-radius:14px;margin-bottom:8px}
+    .nav a.active,.nav a:hover{background:rgba(255,255,255,.12)}
+    main{padding:28px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+    .card{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:20px}
+    .metric{font-size:1.95rem;font-weight:800;color:var(--blue)}
+    .muted{color:#52606d}
+    .controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    input,select,button{padding:12px 14px;border-radius:12px;border:1px solid #d1d5db}
+    button{cursor:pointer;border:none;font-weight:800}
+    .btn-primary{background:var(--accent);color:#fff}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+    th,td{padding:14px 12px;border-bottom:1px solid #e5e7eb;text-align:left;font-size:.95rem;vertical-align:top}
+    th{background:#eef8fb;color:var(--blue)}
+    .pill{display:inline-block;padding:7px 10px;border-radius:999px;background:#e6fffa;color:#0f766e;font-weight:800;font-size:.82rem}
+    .row-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .mini{padding:8px 10px;border-radius:10px;background:#eaf2f6;color:#0b4f6c;border:none;cursor:pointer;font-weight:700}
+    .danger{background:#fee2e2;color:#991b1b}
+    .section-title{font-size:1.35rem;color:var(--blue);margin:0 0 10px}
+    .panel{display:none}
+    .panel.active{display:block}
+    @media (max-width: 1050px){.grid{grid-template-columns:repeat(2,1fr)} .wrap{grid-template-columns:1fr} aside{display:none}}
+    @media (max-width: 700px){.grid{grid-template-columns:1fr} table,thead,tbody,th,td,tr{display:block} thead{display:none} tr{margin-bottom:14px;background:#fff;border-radius:18px;box-shadow:var(--shadow)} td{border-bottom:1px solid #f1f5f9}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside>
+      <div class="brand">
+        <img src="./assets/freshcatch-logo-trimmed.png" alt="FreshCatch NG logo" />
+        <span>FreshCatch Admin</span>
+      </div>
+      <div class="nav">
+        <a href="#" class="active" data-panel="ordersPanel">Orders</a>
+        <a href="#" data-panel="customersPanel">Customers</a>
+        <a href="#" data-panel="analyticsPanel">Analytics</a>
+        <a href="#" data-panel="settingsPanel">Settings</a>
+      </div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div>
+          <h1 style="margin:0;color:#0b4f6c">Admin Dashboard</h1>
+          <p class="muted" style="margin:6px 0 0">Manage orders, update statuses, and monitor sales.</p>
+        </div>
+        <div class="controls">
+          <input id="searchBox" placeholder="Search by reference or customer" />
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option>pending</option>
+            <option>pending-confirmation</option>
+            <option>payment-initialized</option>
+            <option>paid</option>
+            <option>processing</option>
+            <option>out-for-delivery</option>
+            <option>delivered</option>
+            <option>cancelled</option>
+          </select>
+          <button class="btn-primary" id="refreshBtn">Refresh</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card"><div class="muted">Total orders</div><div class="metric" id="metricOrders">0</div></div>
+        <div class="card"><div class="muted">Revenue</div><div class="metric" id="metricRevenue">₦0</div></div>
+        <div class="card"><div class="muted">Paid orders</div><div class="metric" id="metricPaid">0</div></div>
+        <div class="card"><div class="muted">Pending orders</div><div class="metric" id="metricPending">0</div></div>
+      </div>
+
+      <section id="ordersPanel" class="panel active">
+        <h2 class="section-title">Orders</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Items</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </section>
+
+      <section id="customersPanel" class="panel">
+        <div class="card">
+          <h2 class="section-title">Customers</h2>
+          <p class="muted">This panel is a starter view. You can expand it to include customer profiles, order history, and segmentation.</p>
+        </div>
+      </section>
+
+      <section id="analyticsPanel" class="panel">
+        <div class="card">
+          <h2 class="section-title">Analytics</h2>
+          <p class="muted">Starter analytics are shown in the top metric cards. You can extend this with charts for orders by day, top products, and average order value.</p>
+        </div>
+      </section>
+
+      <section id="settingsPanel" class="panel">
+        <div class="card">
+          <h2 class="section-title">Settings</h2>
+          <p class="muted">Recommended next settings: admin login, role-based access, delivery fee rules, and order notification templates.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script>
+const statusOptions = ["pending","pending-confirmation","payment-initialized","paid","processing","out-for-delivery","delivered","cancelled"];
+let allOrders = [];
+
+function naira(v){return new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(v||0);}
+
+async function fetchOrders(){
+  const res = await fetch("/.netlify/functions/admin-orders");
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error || "Failed to fetch orders");
+  allOrders = data.orders || [];
+  render();
+}
+
+function render(){
+  const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+  const filter = document.getElementById("statusFilter").value;
+  let rows = allOrders.filter(o => {
+    const matchQ = !q || (o.reference || "").toLowerCase().includes(q) || (o.customer_name || "").toLowerCase().includes(q);
+    const matchF = !filter || o.status === filter;
+    return matchQ && matchF;
+  });
+
+  document.getElementById("metricOrders").textContent = rows.length;
+  document.getElementById("metricRevenue").textContent = naira(rows.reduce((s,o)=>s + Number(o.amount_ngn || 0),0));
+  document.getElementById("metricPaid").textContent = rows.filter(o => o.status === "paid" || o.status === "delivered").length;
+  document.getElementById("metricPending").textContent = rows.filter(o => ["pending","pending-confirmation","payment-initialized","processing"].includes(o.status)).length;
+
+  document.getElementById("ordersBody").innerHTML = rows.map(o => `
+    <tr>
+      <td><strong>${o.reference || ""}</strong><br><span class="muted">${o.created_at || ""}</span></td>
+      <td>${o.customer_name || ""}<br><span class="muted">${o.customer_phone || ""}</span></td>
+      <td>${naira(o.amount_ngn)}</td>
+      <td><span class="pill">${o.status || "pending"}</span></td>
+      <td>${Array.isArray(o.items) ? o.items.map(i => `${i.name} x${i.qty}`).join("<br>") : ""}</td>
+      <td>
+        <div class="row-actions">
+          ${statusOptions.map(s => `<button class="mini" onclick="updateStatus('${o.reference}','${s}')">${s}</button>`).join("")}
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+async function updateStatus(reference, status){
+  const res = await fetch("/.netlify/functions/admin-update-order", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ reference, status })
+  });
+  const data = await res.json();
+  if(!res.ok){ alert(data.error || "Update failed"); return; }
+  await fetchOrders();
+}
+
+document.getElementById("refreshBtn").addEventListener("click", fetchOrders);
+document.getElementById("searchBox").addEventListener("input", render);
+document.getElementById("statusFilter").addEventListener("change", render);
+
+document.querySelectorAll(".nav a").forEach(a => {
+  a.addEventListener("click", (e)=>{
+    e.preventDefault();
+    document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));
+    a.classList.add("active");
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    document.getElementById(a.dataset.panel).classList.add("active");
+  });
+});
+
+fetchOrders().catch(err => {
+  document.getElementById("ordersBody").innerHTML = `<tr><td colspan="6">${err.message}</td></tr>`;
+});
+</script>
+</body>
+</html>
